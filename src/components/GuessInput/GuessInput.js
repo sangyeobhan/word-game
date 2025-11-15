@@ -1,15 +1,15 @@
 import React from "react";
 
-function GuessInput() {
-  const [input, setInput] = React.useState("");
+function GuessInput({ handleGuessSbumit }) {
+  const [tentativeGuess, setTentativeGuess] = React.useState("");
 
   return (
     <form
       className="guess-input-wrapper"
       onSubmit={(e) => {
         e.preventDefault();
-        setInput("");
-        console.log(input);
+        handleGuessSbumit(tentativeGuess);
+        setTentativeGuess("");
       }}
     >
       <label htmlFor="guess-input">Enter guess:</label>
@@ -21,9 +21,9 @@ function GuessInput() {
         title="5 letter word, only letters allowed"
         id="guess-input"
         type="text"
-        value={input}
+        value={tentativeGuess}
         onChange={(e) => {
-          setInput(e.target.value.toUpperCase());
+          setTentativeGuess(e.target.value.toUpperCase());
         }}
       />
     </form>

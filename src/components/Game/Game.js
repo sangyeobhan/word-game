@@ -3,6 +3,7 @@ import React from "react";
 import { sample } from "../../utils";
 import { WORDS } from "../../data";
 import GuessInput from "../GuessInput";
+import GuessResults from "../GuessResults";
 
 // Pick a random word on every pageload.
 const answer = sample(WORDS);
@@ -10,11 +11,17 @@ const answer = sample(WORDS);
 console.info({ answer });
 
 function Game() {
-  const [input, setInput] = React.useState("");
-
+  const [guesses, setGuesses] = React.useState([]);
+  function handleGuessSubmit(tentativeInput) {
+    setGuesses([
+      ...guesses,
+      { key: crypto.randomUUID(), name: tentativeInput },
+    ]);
+  }
   return (
     <>
-      <GuessInput></GuessInput>
+      <GuessResults guesses={guesses}></GuessResults>
+      <GuessInput handleGuessSbumit={handleGuessSubmit}></GuessInput>
     </>
   );
 }
