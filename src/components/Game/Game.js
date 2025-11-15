@@ -22,7 +22,7 @@ function Game() {
   }
   return (
     <>
-      <GuessResults guesses={guesses}></GuessResults>
+      <GuessResults guesses={guesses} answer={answer}></GuessResults>
       <GuessInput handleGuessSbumit={handleGuessSubmit}></GuessInput>
     </>
   );
